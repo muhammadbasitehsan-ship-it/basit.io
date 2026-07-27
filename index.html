@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBF - Premium Footwear</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{ebf:{bg:'#0a0a0a',card:'#141414',card2:'#1a1a1a',border:'#252525',accent:'#ff4d00',accentH:'#ff6a2a',muted:'#666',text:'#f0f0f0',text2:'#aaa'}},fontFamily:{display:['Oswald','sans-serif'],body:['Poppins','sans-serif']}}}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#333 #0a0a0a}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0a0a0a}::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+body{font-family:'Poppins',sans-serif;background:#0a0a0a;color:#f0f0f0;overflow-x:hidden}
+.font-display{font-family:'Oswald',sans-serif}
+.page-enter{animation:pageIn .4s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(255,77,0,.2)}50%{box-shadow:0 0 40px rgba(255,77,0,.4)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.float-anim{animation:float 3s ease-in-out infinite}
+.pulse-glow{animation:pulse-glow 2s ease-in-out infinite}
+.card-hover{transition:all .3s ease}.card-hover:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(255,77,0,.15)}
+.btn-primary{background:linear-gradient(135deg,#ff4d00,#ff6a2a);transition:all .3s ease}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,77,0,.4)}
+.btn-outline{border:1px solid #333;transition:all .3s ease}.btn-outline:hover{border-color:#ff4d00;color:#ff4d00}
+.input-field{background:#111;border:1px solid #252525;color:#f0f0f0;transition:all .3s ease;outline:none}
+.input-field:focus{border-color:#ff4d00;box-shadow:0 0 0 3px rgba(255,77,0,.1)}
+.category-pill{transition:all .3s ease;cursor:pointer}.category-pill:hover,.category-pill.active{background:#ff4d00;color:#fff;border-color:#ff4d00}
+.toast{animation:slideDown .3s ease,slideDown .3s ease 2.7s reverse forwards}
+.hero-bg{background:linear-gradient(135deg,#0a0a0a 0%,#1a0800 50%,#0a0a0a 100%);position:relative;overflow:hidden}
+.hero-bg::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,77,0,.12) 0%,transparent 70%);border-radius:50%}
+.hero-bg::after{content:'';position:absolute;bottom:-30%;left:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,77,0,.08) 0%,transparent 70%);border-radius:50%}
+.shoe-silhouette{font-size:120px;opacity:.05;position:absolute;right:5%;top:50%;transform:translateY(-50%);font-family:'Oswald';font-weight:700;color:#ff4d00;pointer-events:none}
+.sidebar-link{transition:all .2s ease;border-left:3px solid transparent}.sidebar-link:hover,.sidebar-link.active{background:rgba(255,77,0,.1);border-left-color:#ff4d00;color:#ff4d00}
+.badge{background:#ff4d00;color:#fff;font-size:10px;padding:2px 6px;border-radius:99px;position:absolute;top:-4px;right:-4px}
+.img-upload{border:2px dashed #333;transition:all .3s ease;cursor:pointer}.img-upload:hover{border-color:#ff4d00;background:rgba(255,77,0,.05)}
+.modal-overlay{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.stat-card{background:linear-gradient(135deg,#141414,#1a1a1a);border:1px solid #252525}
+.fade-in{opacity:0;transform:translateY(30px);transition:all .6s ease}.fade-in.visible{opacity:1;transform:translateY(0)}
+.sold-badge{background:linear-gradient(135deg,#ff1744,#d50000)}
+@media(max-width:768px){.shoe-silhouette{font-size:60px;right:0}.hero-bg::before{width:300px;height:300px}.hero-bg::after{width:200px;height:200px}}
+.nav-scrolled{background:rgba(10,10,10,.95)!important;backdrop-filter:blur(12px);border-bottom:1px solid #252525}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 sm:h-18">
+<div class="flex items-center gap-2 cursor-pointer" onclick="navigate('home')">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-ebf-accent to-orange-600 flex items-center justify-center">
+<span class="font-display font-bold text-white text-lg">E</span>
+</div>
+<span class="font-display font-bold text-2xl tracking-wider text-ebf-text">EBF</span>
+</div>
+<div class="hidden md:flex items-center gap-6" id="nav-links"></div>
+<div class="flex items-center gap-3">
+<button onclick="navigate('cart')" class="relative p-2 text-ebf-text2 hover:text-ebf-accent transition-colors">
+<i class="fas fa-shopping-bag text-lg"></i><span id="cart-count" class="badge hidden">0</span>
+</button>
+<button id="mobile-menu-btn" class="md:hidden p-2 text-ebf-text2" onclick="toggleMobileMenu()">
+<i class="fas fa-bars text-lg"></i>
+</button>
+</div>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden bg-ebf-card border-t border-ebf-border">
+<div id="mobile-nav-links" class="px-4 py-3 space-y-1"></div>
+</div>
+</nav>
+
+<!-- Main App -->
+<main id="app" class="pt-16 sm:pt-18 min-h-screen"></main>
+
+<!-- Toast Container -->
+<div id="toast-container" class="fixed top-20 right-4 z-[999] space-y-2"></div>
+
+<!-- Modal -->
+<div id="modal-overlay" class="fixed inset-0 z-[998] modal-overlay hidden flex items-center justify-center p-4">
+<div id="modal-content" class="bg-ebf-card border border-ebf-border rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 scale-in"></div>
+</div>
+
+<!-- Footer -->
+<footer id="footer" class="bg-ebf-card border-t border-ebf-border mt-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-ebf-accent to-orange-600 flex items-center justify-center">
+<span class="font-display font-bold text-white text-sm">E</span>
+</div>
+<span class="font-display font-bold text-xl text-ebf-text">EBF</span>
+</div>
+<p class="text-ebf-text2 text-sm leading-relaxed" id="footer-desc">Premium footwear for every style. Step into confidence with EBF.</p>
+</div>
+<div>
+<h4 class="font-display font-semibold text-lg mb-4 text-ebf-text">Quick Links</h4>
+<div class="space-y-2 text-sm text-ebf-text2">
+<p class="cursor-pointer hover:text-ebf-accent transition-colors" onclick="navigate('home')">Home</p>
+<p class="cursor-pointer hover:text-ebf-accent transition-colors" onclick="navigate('shop')">Shop</p>
+<p class="cursor-pointer hover:text-ebf-accent transition-colors" onclick="navigate('sold')">Sold Items</p>
+</div>
+</div>
+<div>
+<h4 class="font-display font-semibold text-lg mb-4 text-ebf-text">Categories</h4>
+<div id="footer-cats" class="space-y-2 text-sm text-ebf-text2"></div>
+</div>
+<div>
+<h4 class="font-display font-semibold text-lg mb-4 text-ebf-text">Contact</h4>
+<div class="space-y-2 text-sm text-ebf-text2" id="footer-contact">
+<p><i class="fas fa-envelope mr-2 text-ebf-accent"></i>info@ebf.com</p>
+<p><i class="fas fa-phone mr-2 text-ebf-accent"></i>+92 300 1234567</p>
+<p><i class="fas fa-map-marker-alt mr-2 text-ebf-accent"></i>Lahore, Pakistan</p>
+</div>
+<div class="flex gap-3 mt-4">
+<a class="w-8 h-8 rounded-full bg-ebf-border flex items-center justify-center text-ebf-text2 hover:bg-ebf-accent hover:text-white transition-all cursor-pointer"><i class="fab fa-facebook-f text-xs"></i></a>
+<a class="w-8 h-8 rounded-full bg-ebf-border flex items-center justify-center text-ebf-text2 hover:bg-ebf-accent hover:text-white transition-all cursor-pointer"><i class="fab fa-instagram text-xs"></i></a>
+<a class="w-8 h-8 rounded-full bg-ebf-border flex items-center justify-center text-ebf-text2 hover:bg-ebf-accent hover:text-white transition-all cursor-pointer"><i class="fab fa-twitter text-xs"></i></a>
+</div>
+</div>
+</div>
+<div class="border-t border-ebf-border mt-8 pt-6 text-center text-ebf-muted text-sm">&copy; 2024 EBF. All rights reserved.</div>
+</div>
+</footer>
+
+<script>
+/* ===========================
+   CONFIG & STATE
+   =========================== */
+const CATEGORIES=['Sneakers','Running','Formal','Casual','Sports','Boots','Loafers','Sandals','Heels'];
+const OWNER_USER='owner',OWNER_PASS='ebf2024';
+const DEFAULT_SETTINGS={
+  siteName:'EBF',heroTitle:'STEP INTO EXCELLENCE',heroSub:'Premium footwear collection crafted for those who demand the best. Discover your perfect pair.',
+  brands:['Nike','Adidas','Puma','Jordan','New Balance','Converse','Vans','Reebok'],
+  testimonials:[
+    {name:'Ahmed Khan',text:'Best shoe store! The quality is unmatched and delivery was super fast.',rating:5},
+    {name:'Sara Ali',text:'Amazing collection of sneakers. Found my dream pair at a great price.',rating:5},
+    {name:'Usman Malik',text:'Customer service is top-notch. They helped me find the perfect fit.',rating:4}
+  ],
+  contactEmail:'info@ebf.com',contactPhone:'+92 300 1234567',contactAddress:'Lahore, Pakistan',
+  footerDesc:'Premium footwear for every style. Step into confidence with EBF.'
+};
+const SAMPLE_PRODUCTS=[
+  {id:1,name:'Air Max 90',brand:'Nike',category:'Sneakers',sizes:'7,8,9,10,11',colors:'White,Black,Red',price:15000,quantity:25,image:'https://picsum.photos/seed/ebf1/400/400',description:'Classic Air Max with visible Air unit cushioning. Iconic design meets all-day comfort.',sold:false,soldDate:''},
+  {id:2,name:'Ultraboost 22',brand:'Adidas',category:'Running',sizes:'8,9,10,11,12',colors:'Black,White,Blue',price:18000,quantity:15,image:'https://picsum.photos/seed/ebf2/400/400',description:'Responsive Boost midsole for incredible energy return on every stride.',sold:false,soldDate:''},
+  {id:3,name:'RS-X Reinvention',brand:'Puma',category:'Sneakers',sizes:'7,8,9,10',colors:'White,Red,Blue',price:12000,quantity:30,image:'https://picsum.photos/seed/ebf3/400/400',description:'Retro-inspired design with modern tech. Bold chunky silhouette.',sold:false,soldDate:''},
+  {id:4,name:'Air Jordan 1 High',brand:'Jordan',category:'Sneakers',sizes:'8,9,10,11,12',colors:'Red,Black,White',price:25000,quantity:10,image:'https://picsum.photos/seed/ebf4/400/400',description:'The shoe that started it all. Premium leather construction.',sold:false,soldDate:''},
+  {id:5,name:'Oxford Classic',brand:'New Balance',category:'Formal',sizes:'8,9,10,11',colors:'Black,Brown',price:14000,quantity:20,image:'https://picsum.photos/seed/ebf5/400/400',description:'Timeless oxford style for business and formal occasions.',sold:false,soldDate:''},
+  {id:6,name:'Chuck 70 Hi',brand:'Converse',category:'Casual',sizes:'6,7,8,9,10,11',colors:'Black,White,Navy',price:8500,quantity:40,image:'https://picsum.photos/seed/ebf6/400/400',description:'Vintage-inspired high top with premium canvas and cushioning.',sold:false,soldDate:''},
+  {id:7,name:'Old Skool',brand:'Vans',category:'Casual',sizes:'7,8,9,10,11',colors:'Black,White,Checker',price:7500,quantity:35,image:'https://picsum.photos/seed/ebf7/400/400',description:'The iconic Vans silhouette with suede and canvas upper.',sold:false,soldDate:''},
+  {id:8,name:'Speed 500',brand:'Puma',category:'Running',sizes:'8,9,10,11',colors:'Black,White,Yellow',price:16000,quantity:18,image:'https://picsum.photos/seed/ebf8/400/400',description:'Lightweight running shoe with ProFoam midsole technology.',sold:false,soldDate:''},
+  {id:9,name:'Classic Leather',brand:'Reebok',category:'Casual',sizes:'7,8,9,10',colors:'White,Grey,Navy',price:9000,quantity:22,image:'https://picsum.photos/seed/ebf9/400/400',description:'Soft leather upper with die-cut EVA midsole for comfort.',sold:false,soldDate:''},
+  {id:10,name:'Timberland 6-Inch',brand:'Nike',category:'Boots',sizes:'8,9,10,11,12',colors:'Wheat,Black',price:22000,quantity:12,image:'https://picsum.photos/seed/ebf10/400/400',description:'Premium waterproof boot with padded collar and anti-fatigue sole.',sold:false,soldDate:''},
+  {id:11,name:'Penny Loafer',brand:'New Balance',category:'Loafers',sizes:'8,9,10,11',colors:'Brown,Black,Burgundy',price:13000,quantity:15,image:'https://picsum.photos/seed/ebf11/400/400',description:'Slip-on classic with hand-stitched detail and cushioned insole.',sold:false,soldDate:''},
+  {id:12,name:'Sport Slide',brand:'Adidas',category:'Sandals',sizes:'7,8,9,10,11',colors:'Black,White,Blue',price:4500,quantity:50,image:'https://picsum.photos/seed/ebf12/400/400',description:'Quick-dry upper with contoured footbed for poolside comfort.',sold:false,soldDate:''},
+  {id:13,name:'Stiletto Pump',brand:'Puma',category:'Heels',sizes:'6,7,8,9',colors:'Black,Red,Nude',price:11000,quantity:14,image:'https://picsum.photos/seed/ebf13/400/400',description:'Elegant pointed-toe stiletto with cushioned insole for all-night wear.',sold:false,soldDate:''},
+  {id:14,name:'HyperFast',brand:'Nike',category:'Sports',sizes:'8,9,10,11',colors:'White,Black,Green',price:17000,quantity:20,image:'https://picsum.photos/seed/ebf14/400/400',description:'Multi-surface training shoe with flexible sole and lockdown fit.',sold:false,soldDate:''},
+  {id:15,name:'Forum Low',brand:'Adidas',category:'Sneakers',sizes:'7,8,9,10,11',colors:'White,Blue,Red',price:11000,quantity:28,image:'https://picsum.photos/seed/ebf15/400/400',description:'Basketball heritage style with leather upper and ankle strap.',sold:false,soldDate:''}
+];
+
+let S={page:'home',user:null,isOwner:false,products:[],users:[],orders:[],settings:{},cart:[],search:'',catFilter:'all',ownerTab:'overview',editProduct:null};
+let nextId=100;
+
+/* ===========================
+   STORAGE
+   =========================== */
+function save(){
+  try{localStorage.setItem('ebf_products',JSON.stringify(S.products));localStorage.setItem('ebf_users',JSON.stringify(S.users));localStorage.setItem('ebf_orders',JSON.stringify(S.orders));localStorage.setItem('ebf_settings',JSON.stringify(S.settings));localStorage.setItem('ebf_cart',JSON.stringify(S.cart));localStorage.setItem('ebf_nextId',nextId)}catch(e){toast('Storage full! Try deleting some products.','error')}
+}
+function load(){
+  S.products=JSON.parse(localStorage.getItem('ebf_products'))||[...SAMPLE_PRODUCTS];
+  S.users=JSON.parse(localStorage.getItem('ebf_users'))||[];
+  S.orders=JSON.parse(localStorage.getItem('ebf_orders'))||[];
+  S.settings=JSON.parse(localStorage.getItem('ebf_settings'))||{...DEFAULT_SETTINGS};
+  S.cart=JSON.parse(localStorage.getItem('ebf_cart'))||[];
+  nextId=parseInt(localStorage.getItem('ebf_nextId'))||100;
+  if(S.products.length===0)S.products=[...SAMPLE_PRODUCTS];
+}
+
+/* ===========================
+   UTILITIES
+   =========================== */
+function toast(msg,type='success'){
+  const c=document.getElementById('toast-container');
+  const colors={success:'bg-green-600',error:'bg-red-600',info:'bg-blue-600',warning:'bg-yellow-600'};
+  const icons={success:'fa-check-circle',error:'fa-times-circle',info:'fa-info-circle',warning:'fa-exclamation-triangle'};
+  const d=document.createElement('div');
+  d.className=`toast ${colors[type]} text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 text-sm min-w-[250px]`;
+  d.innerHTML=`<i class="fas ${icons[type]}"></i><span>${msg}</span>`;
+  c.appendChild(d);setTimeout(()=>d.remove(),3000);
+}
+function showModal(html){
+  document.getElementById('modal-content').innerHTML=html;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.add('hidden')}
+document.getElementById('modal-overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+function formatPrice(p){return 'Rs. '+Number(p).toLocaleString()}
+function genId(){return nextId++}
+function compressImage(file,maxW=500,q=.7){
+  return new Promise(res=>{
+    const r=new FileReader();r.onload=e=>{
+      const img=new Image();img.onload=()=>{
+        const c=document.createElement('canvas');let w=img.width,h=img.height;
+        if(w>maxW){h=(maxW/w)*h;w=maxW}
+        c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+        res(c.toDataURL('image/jpeg',q));
+      };img.src=e.target.result;
+    };r.readAsDataURL(file);
+  });
+}
+function getActiveProducts(){return S.products.filter(p=>!p.sold)}
+function getSoldProducts(){return S.products.filter(p=>p.sold)}
+function updateCartCount(){
+  const el=document.getElementById('cart-count');
+  const count=S.cart.reduce((a,c)=>a+c.qty,0);
+  if(count>0){el.textContent=count;el.classList.remove('hidden')}else{el.classList.add('hidden')}
+}
+function escHtml(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+/* ===========================
+   NAVIGATION
+   =========================== */
+function navigate(page,data){
+  S.page=page;if(data)Object.assign(S,data);
+  window.scrollTo({top:0,behavior:'smooth'});
+  render();updateNav();closeMobileMenu();
+}
+function updateNav(){
+  const isOwner=S.isOwner;
+  const links=isOwner?[
+    {label:'Home',page:'home',icon:'fa-home'},
+    {label:'Shop',page:'shop',icon:'fa-store'},
+    {label:'Dashboard',page:'dashboard',icon:'fa-tachometer-alt'},
+    {label:'Logout',action:'logout',icon:'fa-sign-out-alt'}
+  ]:S.user?[
+    {label:'Home',page:'home',icon:'fa-home'},
+    {label:'Shop',page:'shop',icon:'fa-store'},
+    {label:'Sold Items',page:'sold',icon:'fa-tag'},
+    {label:'My Account',page:'customer-settings',icon:'fa-user-cog'},
+    {label:'Logout',action:'logout',icon:'fa-sign-out-alt'}
+  ]:[
+    {label:'Home',page:'home',icon:'fa-home'},
+    {label:'Shop',page:'shop',icon:'fa-store'},
+    {label:'Sold Items',page:'sold',icon:'fa-tag'},
+    {label:'Login',action:'loginModal',icon:'fa-sign-in-alt'}
+  ];
+  const html=links.map(l=>{
+    if(l.action==='logout')return`<button onclick="doLogout()" class="text-ebf-text2 hover:text-ebf-accent transition-colors text-sm flex items-center gap-1"><i class="fas ${l.icon}"></i>${l.label}</button>`;
+    if(l.action==='loginModal')return`<button onclick="showLoginModal()" class="btn-primary px-4 py-2 rounded-lg text-white text-sm font-medium flex items-center gap-1"><i class="fas ${l.icon}"></i>${l.label}</button>`;
+    const active=S.page===l.page?'text-ebf-accent':'text-ebf-text2 hover:text-ebf-accent';
+    return`<button onclick="navigate('${l.page}')" class="${active} transition-colors text-sm flex items-center gap-1"><i class="fas ${l.icon}"></i>${l.label}</button>`;
+  }).join('');
+  document.getElementById('nav-links').innerHTML=html;
+  document.getElementById('mobile-nav-links').innerHTML=links.map(l=>{
+    if(l.action==='logout')return`<button onclick="doLogout()" class="block w-full text-left px-3 py-2 rounded text-ebf-text2 hover:text-ebf-accent hover:bg-ebf-card2 transition-all text-sm"><i class="fas ${l.icon} mr-2"></i>${l.label}</button>`;
+    if(l.action==='loginModal')return`<button onclick="showLoginModal()" class="block w-full text-left px-3 py-2 rounded btn-primary text-white text-sm font-medium"><i class="fas ${l.icon} mr-2"></i>${l.label}</button>`;
+    const active=S.page===l.page?'text-ebf-accent bg-ebf-card2':'text-ebf-text2 hover:text-ebf-accent hover:bg-ebf-card2';
+    return`<button onclick="navigate('${l.page}')" class="block w-full text-left px-3 py-2 rounded ${active} transition-all text-sm"><i class="fas ${l.icon} mr-2"></i>${l.label}</button>`;
+  }).join('');
+  updateCartCount();
+}
+function toggleMobileMenu(){document.getElementById('mobile-menu').classList.toggle('hidden')}
+function closeMobileMenu(){document.getElementById('mobile-menu').classList.add('hidden')}
+
+/* Navbar scroll effect */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('nav-scrolled',window.scrollY>30);
+});
+
+/* ===========================
+   AUTH
+   =========================== */
+function showLoginModal(){
+  showModal(`
+    <h3 class="font-display text-2xl font-bold mb-6 text-center">Welcome Back</h3>
+    <div class="flex border-b border-ebf-border mb-6">
+      <button id="tab-customer" onclick="switchAuthTab('customer')" class="flex-1 pb-3 text-center text-ebf-accent border-b-2 border-ebf-accent font-medium text-sm">Customer</button>
+      <button id="tab-owner" onclick="switchAuthTab('owner')" class="flex-1 pb-3 text-center text-ebf-muted border-b-2 border-transparent font-medium text-sm">Owner</button>
+    </div>
+    <div id="auth-customer">
+      <div id="login-form-c">
+        <div class="space-y-4">
+          <div><label class="text-xs text-ebf-text2 mb-1 block">Email</label><input id="lc-email" type="email" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="your@email.com"></div>
+          <div><label class="text-xs text-ebf-text2 mb-1 block">Password</label><input id="lc-pass" type="password" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="Enter password"></div>
+          <button onclick="customerLogin()" class="btn-primary w-full py-2.5 rounded-lg text-white font-medium text-sm">Login</button>
+          <p class="text-center text-xs text-ebf-muted">Don't have an account? <button onclick="toggleRegisterC()" class="text-ebf-accent hover:underline">Register</button></p>
+        </div>
+      </div>
+      <div id="register-form-c" class="hidden">
+        <div class="space-y-4">
+          <div><label class="text-xs text-ebf-text2 mb-1 block">Full Name</label><input id="rc-name" type="text" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="Your name"></div>
+          <div><label class="text-xs text-ebf-text2 mb-1 block">Email</label><input id="rc-email" type="email" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="your@email.com"></div>
+          <div><label class="text-xs text-ebf-text2 mb-1 block">Phone</label><input id="rc-phone" type="text" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="+92 300 0000000"></div>
+          <div><label class="text-xs text-ebf-text2 mb-1 block">Password</label><input id="rc-pass" type="password" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="Min 6 characters"></div>
+          <button onclick="customerRegister()" class="btn-primary w-full py-2.5 rounded-lg text-white font-medium text-sm">Create Account</button>
+          <p class="text-center text-xs text-ebf-muted">Already have an account? <button onclick="toggleRegisterC()" class="text-ebf-accent hover:underline">Login</button></p>
+        </div>
+      </div>
+    </div>
+    <div id="auth-owner" class="hidden">
+      <div class="space-y-4">
+        <div><label class="text-xs text-ebf-text2 mb-1 block">Username</label><input id="lo-user" type="text" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="Owner username"></div>
+        <div><label class="text-xs text-ebf-text2 mb-1 block">Password</label><input id="lo-pass" type="password" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="Owner password"></div>
+        <button onclick="ownerLogin()" class="btn-primary w-full py-2.5 rounded-lg text-white font-medium text-sm">Access Dashboard</button>
+        <p class="text-center text-xs text-ebf-muted">Owner access only. Unauthorized access is prohibited.</p>
+      </div>
+    </div>
+  `);
+}
+function switchAuthTab(tab){
+  document.getElementById('auth-customer').classList.toggle('hidden',tab!=='customer');
+  document.getElementById('auth-owner').classList.toggle('hidden',tab!=='owner');
+  document.getElementById('tab-customer').className=`flex-1 pb-3 text-center font-medium text-sm ${tab==='customer'?'text-ebf-accent border-b-2 border-ebf-accent':'text-ebf-muted border-b-2 border-transparent'}`;
+  document.getElementById('tab-owner').className=`flex-1 pb-3 text-center font-medium text-sm ${tab==='owner'?'text-ebf-accent border-b-2 border-ebf-accent':'text-ebf-muted border-b-2 border-transparent'}`;
+}
+function toggleRegisterC(){
+  document.getElementById('login-form-c').classList.toggle('hidden');
+  document.getElementById('register-form-c').classList.toggle('hidden');
+}
+function ownerLogin(){
+  const u=document.getElementById('lo-user').value.trim(),p=document.getElementById('lo-pass').value;
+  if(u===OWNER_USER&&p===OWNER_PASS){S.isOwner=true;S.user={name:'Owner',email:'owner@ebf.com'};closeModal();toast('Welcome, Owner!');navigate('dashboard')}
+  else toast('Invalid owner credentials','error');
+}
+function customerLogin(){
+  const e=document.getElementById('lc-email').value.trim(),p=document.getElementById('lc-pass').value;
+  const user=S.users.find(u=>u.email===e&&u.password===p);
+  if(user){S.user=user;S.isOwner=false;closeModal();toast(`Welcome back, ${user.name}!`);navigate('home')}
+  else toast('Invalid email or password','error');
+}
+function customerRegister(){
+  const n=document.getElementById('rc-name').value.trim(),e=document.getElementById('rc-email').value.trim(),
+        ph=document.getElementById('rc-phone').value.trim(),p=document.getElementById('rc-pass').value;
+  if(!n||!e||!p){toast('Please fill all required fields','error');return}
+  if(p.length<6){toast('Password must be at least 6 characters','error');return}
+  if(S.users.find(u=>u.email===e)){toast('Email already registered','error');return}
+  const user={id:genId(),name:n,email:e,phone:ph,password:p,joined:new Date().toISOString()};
+  S.users.push(user);S.user=user;S.isOwner=false;save();closeModal();toast('Account created successfully!');navigate('home');
+}
+function doLogout(){S.user=null;S.isOwner=false;S.cart=[];save();toast('Logged out');navigate('home')}
+
+/* ===========================
+   PRODUCT CARD COMPONENT
+   =========================== */
+function productCard(p,showActions=false){
+  return`
+  <div class="bg-ebf-card border border-ebf-border rounded-xl overflow-hidden card-hover page-enter">
+    <div class="relative overflow-hidden cursor-pointer" onclick="navigate('product',{productId:${p.id}})">
+      <img src="${p.image}" alt="${escHtml(p.name)}" class="w-full h-52 object-cover transition-transform duration-500 hover:scale-110" onerror="this.src='https://picsum.photos/seed/fallback/400/400'">
+      ${p.sold?'<div class="sold-badge absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold text-white">SOLD</div>':''}
+      <div class="absolute top-3 right-3 bg-ebf-bg/80 backdrop-blur px-2 py-1 rounded text-xs font-medium text-ebf-accent">${escHtml(p.category)}</div>
+    </div>
+    <div class="p-4">
+      <p class="text-xs text-ebf-muted mb-1">${escHtml(p.brand)}</p>
+      <h3 class="font-display font-semibold text-lg text-ebf-text mb-2 cursor-pointer hover:text-ebf-accent transition-colors" onclick="navigate('product',{productId:${p.id}})">${escHtml(p.name)}</h3>
+      <div class="flex items-center justify-between">
+        <span class="text-ebf-accent font-bold text-lg">${formatPrice(p.price)}</span>
+        ${p.sold?'':`<span class="text-xs text-ebf-muted">Qty: ${p.quantity}</span>`}
+      </div>
+      ${showActions&&!p.sold?`
+      <div class="flex gap-2 mt-3">
+        <button onclick="navigate('product',{productId:${p.id}})" class="flex-1 btn-outline py-2 rounded-lg text-xs text-ebf-text2">View</button>
+        <button onclick="event.stopPropagation();addToCart(${p.id})" class="flex-1 btn-primary py-2 rounded-lg text-xs text-white font-medium"><i class="fas fa-cart-plus mr-1"></i>Add</button>
+      </div>`:''}
+      ${showActions&&p.sold?`<p class="text-xs text-ebf-muted mt-3"><i class="fas fa-check-circle text-green-500 mr-1"></i>Sold on ${new Date(p.soldDate).toLocaleDateString()}</p>`:''}
+    </div>
+  </div>`;
+}
+
+/* ===========================
+   PAGE: HOME
+   =========================== */
+function renderHome(){
+  const featured=getActiveProducts().slice(0,8);
+  const settings=S.settings;
+  return`
+  <section class="hero-bg min-h-[85vh] flex items-center relative">
+    <div class="shoe-silhouette">EBF</div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+      <div class="max-w-2xl page-enter">
+        <div class="inline-flex items-center gap-2 bg-ebf-accent/10 border border-ebf-accent/30 rounded-full px-4 py-1.5 mb-6">
+          <span class="w-2 h-2 rounded-full bg-ebf-accent pulse-glow"></span>
+          <span class="text-ebf-accent text-xs font-medium tracking-wider uppercase">New Collection 2024</span>
+        </div>
+        <h1 class="font-display text-5xl sm:text-7xl font-bold leading-[1.1] mb-6 text-ebf-text">${escHtml(settings.heroTitle)}</h1>
+        <p class="text-ebf-text2 text-lg leading-relaxed mb-8 max-w-lg">${escHtml(settings.heroSub)}</p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="navigate('shop')" class="btn-primary px-8 py-3.5 rounded-xl text-white font-semibold text-sm tracking-wide">SHOP NOW <i class="fas fa-arrow-right ml-2"></i></button>
+          <button onclick="navigate('sold')" class="btn-outline px-8 py-3.5 rounded-xl text-ebf-text2 font-medium text-sm">SOLD ITEMS</button>
+        </div>
+        <div class="flex gap-8 mt-10">
+          <div><p class="font-display text-3xl font-bold text-ebf-text">${getActiveProducts().length}+</p><p class="text-xs text-ebf-muted">Products</p></div>
+          <div><p class="font-display text-3xl font-bold text-ebf-text">${settings.brands.length}</p><p class="text-xs text-ebf-muted">Brands</p></div>
+          <div><p class="font-display text-3xl font-bold text-ebf-text">${S.users.length}</p><p class="text-xs text-ebf-muted">Customers</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10 fade-in">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-ebf-text">SHOP BY CATEGORY</h2>
+      <div class="w-16 h-1 bg-ebf-accent mx-auto mt-3 rounded"></div>
+    </div>
+    <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3 fade-in">
+      ${CATEGORIES.map(c=>{
+        const count=getActiveProducts().filter(p=>p.category===c).length;
+        const icons={Sneakers:'fa-shoe-prints',Running:'fa-running',Formal:'fa-user-tie',Casual:'fa-coffee',Sports:'fa-football-ball',Boots:'fa-mountain',Loafers:'fa-socks',Sandals:'fa-umbrella-beach',Heels:'fa-female'};
+        return`<button onclick="navigate('shop',{catFilter:'${c}'})" class="bg-ebf-card border border-ebf-border rounded-xl p-4 text-center card-hover group">
+          <i class="fas ${icons[c]||'fa-shoe-prints'} text-2xl text-ebf-muted group-hover:text-ebf-accent transition-colors mb-2"></i>
+          <p class="text-xs text-ebf-text2 font-medium">${c}</p>
+          <p class="text-[10px] text-ebf-muted mt-1">${count} items</p>
+        </button>`;
+      }).join('')}
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-center justify-between mb-10 fade-in">
+      <div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ebf-text">FEATURED PRODUCTS</h2>
+        <div class="w-16 h-1 bg-ebf-accent mt-3 rounded"></div>
+      </div>
+      <button onclick="navigate('shop')" class="btn-outline px-5 py-2.5 rounded-lg text-sm text-ebf-text2 hidden sm:block">View All <i class="fas fa-arrow-right ml-1"></i></button>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      ${featured.map(p=>productCard(p,true)).join('')}
+    </div>
+    <div class="text-center mt-8 sm:hidden"><button onclick="navigate('shop')" class="btn-outline px-6 py-2.5 rounded-lg text-sm text-ebf-text2">View All Products</button></div>
+  </section>
+
+  <!-- Brands -->
+  <section class="bg-ebf-card border-y border-ebf-border py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 fade-in">
+        <h2 class="font-display text-3xl font-bold text-ebf-text">TRUSTED BRANDS</h2>
+        <div class="w-16 h-1 bg-ebf-accent mx-auto mt-3 rounded"></div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 sm:gap-10 fade-in">
+        ${settings.brands.map(b=>`<div class="bg-ebf-bg border border-ebf-border rounded-xl px-6 py-4 font-display text-xl font-bold text-ebf-muted hover:text-ebf-accent hover:border-ebf-accent/30 transition-all cursor-pointer">${escHtml(b)}</div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10 fade-in">
+      <h2 class="font-display text-3xl font-bold text-ebf-text">HAPPY CUSTOMERS</h2>
+      <div class="w-16 h-1 bg-ebf-accent mx-auto mt-3 rounded"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in">
+      ${settings.testimonials.map(t=>`
+      <div class="bg-ebf-card border border-ebf-border rounded-xl p-6 card-hover">
+        <div class="flex gap-1 mb-3">${'<i class="fas fa-star text-yellow-500 text-sm"></i>'.repeat(t.rating)}${'<i class="fas fa-star text-ebf-border text-sm"></i>'.repeat(5-t.rating)}</div>
+        <p class="text-ebf-text2 text-sm leading-relaxed mb-4">"${escHtml(t.text)}"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ebf-accent to-orange-600 flex items-center justify-center text-white font-bold text-sm">${escHtml(t.name.charAt(0))}</div>
+          <p class="font-medium text-ebf-text text-sm">${escHtml(t.name)}</p>
+        </div>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="bg-gradient-to-r from-ebf-accent/10 via-ebf-accent/5 to-transparent border border-ebf-accent/20 rounded-2xl p-8 sm:p-12 text-center fade-in">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-ebf-text mb-4">READY TO STEP UP YOUR GAME?</h2>
+      <p class="text-ebf-text2 max-w-lg mx-auto mb-6">Browse our complete collection and find the perfect pair that matches your style.</p>
+      <button onclick="navigate('shop')" class="btn-primary px-10 py-3.5 rounded-xl text-white font-semibold text-sm">EXPLORE COLLECTION</button>
+    </div>
+  </section>`;
+}
+
+/* ===========================
+   PAGE: SHOP
+   =========================== */
+function renderShop(){
+  let products=getActiveProducts();
+  const q=S.search.toLowerCase();
+  if(q)products=products.filter(p=>p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)||p.category.toLowerCase().includes(q));
+  if(S.catFilter!=='all')products=products.filter(p=>p.category===S.catFilter);
+  return`
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mb-8 page-enter">
+      <h1 class="font-display text-4xl font-bold text-ebf-text mb-2">SHOP ALL</h1>
+      <p class="text-ebf-text2 text-sm">${products.length} products found</p>
+    </div>
+    <!-- Filters -->
+    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+      <div class="relative flex-1">
+        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-ebf-muted text-sm"></i>
+        <input type="text" value="${escHtml(S.search)}" oninput="S.search=this.value;render()" placeholder="Search shoes, brands..." class="input-field w-full pl-10 pr-4 py-2.5 rounded-lg text-sm">
+      </div>
+      <div class="flex gap-2 flex-wrap">
+        <button onclick="S.catFilter='all';render()" class="category-pill px-4 py-2 rounded-full text-xs border border-ebf-border text-ebf-text2 ${S.catFilter==='all'?'active':''}">All</button>
+        ${CATEGORIES.map(c=>`<button onclick="S.catFilter='${c}';render()" class="category-pill px-4 py-2 rounded-full text-xs border border-ebf-border text-ebf-text2 ${S.catFilter===c?'active':''}">${c}</button>`).join('')}
+      </div>
+    </div>
+    <!-- Products Grid -->
+    ${products.length?`
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      ${products.map(p=>productCard(p,true)).join('')}
+    </div>`:`
+    <div class="text-center py-20">
+      <i class="fas fa-search text-4xl text-ebf-border mb-4"></i>
+      <p class="text-ebf-muted text-lg">No products found</p>
+      <p class="text-ebf-muted text-sm mt-1">Try adjusting your search or filters</p>
+    </div>`}
+  </section>`;
+}
+
+/* ===========================
+   PAGE: PRODUCT DETAIL
+   =========================== */
+function renderProduct(){
+  const p=S.products.find(x=>x.id===S.productId);
+  if(!p)return`<div class="text-center py-20"><p class="text-ebf-muted">Product not found</p></div>`;
+  const related=getActiveProducts().filter(x=>x.category===p.category&&x.id!==p.id).slice(0,4);
+  return`
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 page-enter">
+    <button onclick="history.back?navigate('shop'):navigate('shop')" class="text-ebf-text2 hover:text-ebf-accent transition-colors text-sm mb-6 inline-flex items-center gap-2"><i class="fas fa-arrow-left"></i>Back to Shop</button>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+      <div class="relative">
+        <img src="${p.image}" alt="${escHtml(p.name)}" class="w-full h-80 sm:h-96 lg:h-[500px] object-cover rounded-2xl" onerror="this.src='https://picsum.photos/seed/fallback/600/600'">
+        ${p.sold?'<div class="sold-badge absolute top-4 left-4 px-5 py-2 rounded-full text-sm font-bold text-white">SOLD</div>':''}
+      </div>
+      <div>
+        <span class="inline-block bg-ebf-accent/10 text-ebf-accent text-xs font-medium px-3 py-1 rounded-full mb-3">${escHtml(p.category)}</span>
+        <p class="text-ebf-muted text-sm mb-1">${escHtml(p.brand)}</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-ebf-text mb-4">${escHtml(p.name)}</h1>
+        <p class="text-ebf-accent font-display text-3xl font-bold mb-6">${formatPrice(p.price)}</p>
+        <p class="text-ebf-text2 text-sm leading-relaxed mb-6">${escHtml(p.description)}</p>
+        <div class="space-y-3 mb-6">
+          <div class="flex gap-2 flex-wrap"><span class="text-xs text-ebf-muted w-16">Sizes:</span>${p.sizes.split(',').map(s=>`<span class="text-xs bg-ebf-card2 border border-ebf-border px-3 py-1 rounded text-ebf-text2">${escHtml(s.trim())}</span>`).join('')}</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs text-ebf-muted w-16">Colors:</span>${p.colors.split(',').map(c=>`<span class="text-xs bg-ebf-card2 border border-ebf-border px-3 py-1 rounded text-ebf-text2">${escHtml(c.trim())}</span>`).join('')}</div>
+          <div><span class="text-xs text-ebf-muted">Available:</span><span class="text-xs text-ebf-text2 ml-2">${p.quantity} in stock</span></div>
+        </div>
+        ${!p.sold?`
+        <div class="flex gap-3">
+          <button onclick="addToCart(${p.id})" class="btn-primary flex-1 py-3.5 rounded-xl text-white font-semibold text-sm"><i class="fas fa-cart-plus mr-2"></i>ADD TO CART</button>
+          <button onclick="showContactModal('${escHtml(p.name)}')" class="btn-outline px-5 py-3.5 rounded-xl text-ebf-text2 text-sm"><i class="fas fa-comment-dots"></i></button>
+        </div>`:'<div class="bg-red-900/20 border border-red-800/30 rounded-xl p-4 text-sm text-red-400"><i class="fas fa-info-circle mr-2"></i>This product has been sold.</div>'}
+      </div>
+    </div>
+    ${related.length?`
+    <div class="mt-16">
+      <h2 class="font-display text-2xl font-bold text-ebf-text mb-6">RELATED PRODUCTS</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">${related.map(p=>productCard(p,true)).join('')}</div>
+    </div>`:''}
+  </section>`;
+}
+function showContactModal(name){
+  showModal(`<h3 class="font-display text-xl font-bold mb-4">Inquiry about ${escHtml(name)}</h3>
+  <div class="space-y-3">
+    <input id="ci-name" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="Your name">
+    <input id="ci-phone" type="tel" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="Phone / WhatsApp">
+    <textarea id="ci-msg" class="input-field w-full px-3 py-2.5 rounded-lg text-sm h-24 resize-none" placeholder="Your message..."></textarea>
+    <button onclick="sendInquiry('${escHtml(name)}')" class="btn-primary w-full py-2.5 rounded-lg text-white font-medium text-sm">Send Inquiry</button>
+  </div>`);
+}
+function sendInquiry(name){
+  const n=document.getElementById('ci-name').value.trim(),p=document.getElementById('ci-phone').value.trim(),m=document.getElementById('ci-msg').value.trim();
+  if(!n||!p){toast('Please fill name and phone','error');return}
+  S.orders.push({id:genId(),type:'inquiry',product:name,customer:n,phone:p,message:m,date:new Date().toISOString(),status:'new'});
+  save();closeModal();toast('Inquiry sent successfully!');
+}
+
+/* ===========================
+   PAGE: SOLD ITEMS
+   =========================== */
+function renderSold(){
+  const sold=getSoldProducts();
+  return`
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 page-enter">
+    <h1 class="font-display text-4xl font-bold text-ebf-text mb-2">SOLD ITEMS</h1>
+    <p class="text-ebf-text2 text-sm mb-8">${sold.length} items sold</p>
+    ${sold.length?`
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      ${sold.map(p=>productCard(p,false)).join('')}
+    </div>`:`
+    <div class="text-center py-20">
+      <i class="fas fa-tag text-4xl text-ebf-border mb-4"></i>
+      <p class="text-ebf-muted text-lg">No sold items yet</p>
+    </div>`}
+  </section>`;
+}
+
+/* ===========================
+   PAGE: CART
+   =========================== */
+function renderCart(){
+  const items=S.cart.map(c=>{const p=S.products.find(x=>x.id===c.id);return p?{...c,product:p}:null}).filter(Boolean);
+  const total=items.reduce((a,c)=>a+c.product.price*c.qty,0);
+  return`
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 page-enter">
+    <h1 class="font-display text-4xl font-bold text-ebf-text mb-8">SHOPPING CART</h1>
+    ${items.length?`
+    <div class="space-y-4 mb-8">
+      ${items.map(c=>`
+      <div class="bg-ebf-card border border-ebf-border rounded-xl p-4 flex gap-4">
+        <img src="${c.product.image}" class="w-20 h-20 object-cover rounded-lg" onerror="this.src='https://picsum.photos/seed/fallback/100/100'">
+        <div class="flex-1">
+          <h3 class="font-display font-semibold text-ebf-text">${escHtml(c.product.name)}</h3>
+          <p class="text-xs text-ebf-muted">${escHtml(c.product.brand)}</p>
+          <p class="text-ebf-accent font-bold mt-1">${formatPrice(c.product.price)}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="updateCartQty(${c.id},-1)" class="w-8 h-8 rounded bg-ebf-border text-ebf-text2 hover:bg-ebf-accent hover:text-white transition-all flex items-center justify-center"><i class="fas fa-minus text-xs"></i></button>
+          <span class="w-8 text-center text-sm font-medium">${c.qty}</span>
+          <button onclick="updateCartQty(${c.id},1)" class="w-8 h-8 rounded bg-ebf-border text-ebf-text2 hover:bg-ebf-accent hover:text-white transition-all flex items-center justify-center"><i class="fas fa-plus text-xs"></i></button>
+        </div>
+        <button onclick="removeFromCart(${c.id})" class="text-ebf-muted hover:text-red-500 transition-colors self-start"><i class="fas fa-trash text-sm"></i></button>
+      </div>`).join('')}
+    </div>
+    <div class="bg-ebf-card border border-ebf-border rounded-xl p-6">
+      <div class="flex justify-between items-center mb-4"><span class="text-ebf-text2">Subtotal</span><span class="font-display font-bold text-xl text-ebf-text">${formatPrice(total)}</span></div>
+      <button onclick="showCheckoutModal(${total})" class="btn-primary w-full py-3.5 rounded-xl text-white font-semibold text-sm">PROCEED TO CHECKOUT</button>
+    </div>`:`
+    <div class="text-center py-20">
+      <i class="fas fa-shopping-bag text-5xl text-ebf-border mb-4"></i>
+      <p class="text-ebf-muted text-lg mb-2">Your cart is empty</p>
+      <button onclick="navigate('shop')" class="btn-primary px-6 py-2.5 rounded-lg text-white text-sm font-medium mt-4">Start Shopping</button>
+    </div>`}
+  </section>`;
+}
+function addToCart(id){
+  const p=S.products.find(x=>x.id===id);if(!p||p.sold)return;
+  const existing=S.cart.find(c=>c.id===id);
+  if(existing){if(existing.qty<p.quantity)existing.qty++;else{toast('Max available quantity reached','warning');return}}
+  else S.cart.push({id,qty:1});
+  save();updateCartCount();toast('Added to cart!');
+}
+function updateCartQty(id,delta){
+  const item=S.cart.find(c=>c.id===id);if(!item)return;
+  const p=S.products.find(x=>x.id===id);
+  item.qty+=delta;
+  if(item.qty<=0)S.cart=S.cart.filter(c=>c.id!==id);
+  else if(p&&item.qty>p.quantity){item.qty=p.quantity;toast('Max available quantity','warning');return}
+  save();updateCartCount();render();
+}
+function removeFromCart(id){S.cart=S.cart.filter(c=>c.id!==id);save();updateCartCount();render();toast('Removed from cart','info')}
+function showCheckoutModal(total){
+  showModal(`
+    <h3 class="font-display text-2xl font-bold mb-6">Checkout</h3>
+    <div class="space-y-4">
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Full Name *</label><input id="co-name" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="Your name" value="${S.user?escHtml(S.user.name):''}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Phone / WhatsApp *</label><input id="co-phone" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="+92 300 0000000" value="${S.user?escHtml(S.user.phone||''):''}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Delivery Address *</label><textarea id="co-addr" class="input-field w-full px-3 py-2.5 rounded-lg text-sm h-20 resize-none" placeholder="Complete address"></textarea></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Email (optional)</label><input id="co-email" type="email" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="your@email.com" value="${S.user?escHtml(S.user.email):''}"></div>
+      <div class="bg-ebf-bg rounded-lg p-4 flex justify-between"><span class="text-ebf-text2">Total</span><span class="font-display font-bold text-xl text-ebf-accent">${formatPrice(total)}</span></div>
+      <button onclick="placeOrder(${total})" class="btn-primary w-full py-3.5 rounded-xl text-white font-semibold text-sm">PLACE ORDER</button>
+    </div>`);
+}
+function placeOrder(total){
+  const n=document.getElementById('co-name').value.trim(),ph=document.getElementById('co-phone').value.trim(),addr=document.getElementById('co-addr').value.trim(),em=document.getElementById('co-email').value.trim();
+  if(!n||!ph||!addr){toast('Please fill all required fields','error');return}
+  const items=S.cart.map(c=>{const p=S.products.find(x=>x.id===c.id);return{productId:c.id,name:p?.name,brand:p?.brand,price:p?.price,qty:c.qty}});
+  S.orders.push({id:genId(),type:'order',customer:n,phone:ph,email:em,address:addr,items,total,date:new Date().toISOString(),status:'pending'});
+  /* Reduce quantities */
+  S.cart.forEach(c=>{const p=S.products.find(x=>x.id===c.id);if(p){p.quantity=Math.max(0,p.quantity-c.qty);if(p.quantity===0){p.sold=true;p.soldDate=new Date().toISOString()}}});
+  S.cart=[];save();closeModal();updateCartCount();toast('Order placed successfully!');navigate('home');
+}
+
+/* ===========================
+   PAGE: CUSTOMER SETTINGS
+   =========================== */
+function renderCustomerSettings(){
+  if(!S.user)return showLoginModal();
+  const myOrders=S.orders.filter(o=>o.type==='order'&&(o.email===S.user.email||o.customer===S.user.name));
+  return`
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 page-enter">
+    <h1 class="font-display text-4xl font-bold text-ebf-text mb-8">MY ACCOUNT</h1>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Profile Card -->
+      <div class="bg-ebf-card border border-ebf-border rounded-xl p-6">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-ebf-accent to-orange-600 flex items-center justify-center text-white font-display font-bold text-2xl mb-4">${escHtml(S.user.name.charAt(0).toUpperCase())}</div>
+        <h3 class="font-display font-bold text-xl text-ebf-text">${escHtml(S.user.name)}</h3>
+        <p class="text-ebf-muted text-sm">${escHtml(S.user.email)}</p>
+        <p class="text-ebf-muted text-xs mt-1">Member since ${new Date(S.user.joined).toLocaleDateString()}</p>
+        <div class="mt-4 pt-4 border-t border-ebf-border space-y-1 text-sm">
+          <p class="text-ebf-text2"><i class="fas fa-box mr-2 text-ebf-accent"></i>${myOrders.length} Orders</p>
+          <p class="text-ebf-text2"><i class="fas fa-shopping-bag mr-2 text-ebf-accent"></i>${S.cart.reduce((a,c)=>a+c.qty,0)} In Cart</p>
+        </div>
+      </div>
+      <!-- Settings & Orders -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-ebf-card border border-ebf-border rounded-xl p-6">
+          <h3 class="font-display font-bold text-lg text-ebf-text mb-4">EDIT PROFILE</h3>
+          <div class="space-y-4">
+            <div><label class="text-xs text-ebf-text2 mb-1 block">Name</label><input id="cs-name" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" value="${escHtml(S.user.name)}"></div>
+            <div><label class="text-xs text-ebf-text2 mb-1 block">Email</label><input id="cs-email" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" value="${escHtml(S.user.email)}"></div>
+            <div><label class="text-xs text-ebf-text2 mb-1 block">Phone</label><input id="cs-phone" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" value="${escHtml(S.user.phone||'')}"></div>
+            <button onclick="updateCustomerProfile()" class="btn-primary px-6 py-2.5 rounded-lg text-white text-sm font-medium">Save Changes</button>
+          </div>
+        </div>
+        <div class="bg-ebf-card border border-ebf-border rounded-xl p-6">
+          <h3 class="font-display font-bold text-lg text-ebf-text mb-4">ORDER HISTORY</h3>
+          ${myOrders.length?`<div class="space-y-3">${myOrders.map(o=>`
+            <div class="bg-ebf-bg rounded-lg p-4">
+              <div class="flex justify-between items-start mb-2">
+                <div><p class="text-sm font-medium text-ebf-text">Order #${o.id}</p><p class="text-xs text-ebf-muted">${new Date(o.date).toLocaleDateString()}</p></div>
+                <div class="text-right"><p class="text-ebf-accent font-bold">${formatPrice(o.total)}</p><span class="text-xs px-2 py-0.5 rounded-full ${o.status==='pending'?'bg-yellow-900/30 text-yellow-500':o.status==='delivered'?'bg-green-900/30 text-green-500':'bg-blue-900/30 text-blue-500'}">${o.status}</span></div>
+              </div>
+              <p class="text-xs text-ebf-muted">${o.items.map(i=>i.name+' x'+i.qty).join(', ')}</p>
+            </div>`).join('')}</div>`:'<p class="text-ebf-muted text-sm">No orders yet</p>'}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function updateCustomerProfile(){
+  const n=document.getElementById('cs-name').value.trim(),e=document.getElementById('cs-email').value.trim(),p=document.getElementById('cs-phone').value.trim();
+  if(!n||!e){toast('Name and email required','error');return}
+  S.user.name=n;S.user.email=e;S.user.phone=p;
+  const u=S.users.find(x=>x.id===S.user.id);if(u){u.name=n;u.email=e;u.phone=p}
+  save();toast('Profile updated!');render();
+}
+
+/* ===========================
+   PAGE: OWNER DASHBOARD
+   =========================== */
+function renderDashboard(){
+  if(!S.isOwner){showLoginModal();return renderHome()}
+  const tabs=[
+    {id:'overview',icon:'fa-tachometer-alt',label:'Overview'},
+    {id:'products',icon:'fa-box',label:'Products'},
+    {id:'add-product',icon:'fa-plus-circle',label:'Add Product'},
+    {id:'sold-items',icon:'fa-tag',label:'Sold Items'},
+    {id:'orders',icon:'fa-shopping-cart',label:'Orders'},
+    {id:'settings',icon:'fa-cog',label:'Settings'},
+    {id:'brands',icon:'fa-award',label:'Brands'},
+    {id:'testimonials',icon:'fa-star',label:'Testimonials'}
+  ];
+  return`
+  <div class="flex min-h-[calc(100vh-4rem)]">
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex flex-col w-60 bg-ebf-card border-r border-ebf-border fixed top-16 bottom-0 overflow-y-auto">
+      <div class="p-4 border-b border-ebf-border">
+        <div class="flex items-center gap-2"><div class="w-8 h-8 rounded bg-ebf-accent flex items-center justify-center"><i class="fas fa-crown text-white text-xs"></i></div><div><p class="text-sm font-medium text-ebf-text">Owner Panel</p><p class="text-[10px] text-ebf-muted">Full Access</p></div></div>
+      </div>
+      <nav class="flex-1 p-3 space-y-1">
+        ${tabs.map(t=>`<button onclick="S.ownerTab='${t.id}';render()" class="sidebar-link w-full text-left px-3 py-2.5 rounded-lg text-sm flex items-center gap-3 text-ebf-text2 ${S.ownerTab===t.id?'active':''}"><i class="fas ${t.icon} w-4 text-center"></i>${t.label}</button>`).join('')}
+      </nav>
+      <div class="p-4 border-t border-ebf-border"><button onclick="doLogout()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-red-400 hover:bg-red-900/20 transition-all flex items-center gap-3"><i class="fas fa-sign-out-alt w-4 text-center"></i>Logout</button></div>
+    </aside>
+    <!-- Mobile Tab Bar -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-ebf-card border-t border-ebf-border z-40 flex overflow-x-auto">
+      ${tabs.map(t=>`<button onclick="S.ownerTab='${t.id}';render()" class="flex-1 min-w-[60px] py-3 text-center ${S.ownerTab===t.id?'text-ebf-accent':'text-ebf-muted'}"><i class="fas ${t.icon} text-sm"></i><p class="text-[9px] mt-1">${t.label.split(' ')[0]}</p></button>`).join('')}
+    </div>
+    <!-- Main Content -->
+    <div class="flex-1 lg:ml-60 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8 page-enter">
+      ${S.ownerTab==='overview'?renderOwnerOverview():
+        S.ownerTab==='products'?renderOwnerProducts():
+        S.ownerTab==='add-product'?renderOwnerAddProduct():
+        S.ownerTab==='sold-items'?renderOwnerSoldItems():
+        S.ownerTab==='orders'?renderOwnerOrders():
+        S.ownerTab==='settings'?renderOwnerSettings():
+        S.ownerTab==='brands'?renderOwnerBrands():
+        S.ownerTab==='testimonials'?renderOwnerTestimonials():''}
+    </div>
+  </div>`;
+}
+
+/* Owner: Overview */
+function renderOwnerOverview(){
+  const active=getActiveProducts(),sold=getSoldProducts(),orders=S.orders.filter(o=>o.type==='order'),inquiries=S.orders.filter(o=>o.type==='inquiry');
+  const totalValue=active.reduce((a,p)=>a+p.price*p.quantity,0);
+  const soldValue=sold.reduce((a,p)=>a+p.price,0);
+  return`
+  <h2 class="font-display text-2xl font-bold text-ebf-text mb-6">DASHBOARD OVERVIEW</h2>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="stat-card rounded-xl p-5"><div class="flex items-center justify-between mb-3"><i class="fas fa-box text-ebf-accent"></i><span class="text-xs text-green-500 bg-green-900/20 px-2 py-0.5 rounded">Active</span></div><p class="font-display text-3xl font-bold text-ebf-text">${active.length}</p><p class="text-xs text-ebf-muted mt-1">Products</p></div>
+    <div class="stat-card rounded-xl p-5"><div class="flex items-center justify-between mb-3"><i class="fas fa-tag text-red-400"></i><span class="text-xs text-red-500 bg-red-900/20 px-2 py-0.5 rounded">Sold</span></div><p class="font-display text-3xl font-bold text-ebf-text">${sold.length}</p><p class="text-xs text-ebf-muted mt-1">Sold Items</p></div>
+    <div class="stat-card rounded-xl p-5"><div class="flex items-center justify-between mb-3"><i class="fas fa-shopping-cart text-blue-400"></i></div><p class="font-display text-3xl font-bold text-ebf-text">${orders.length}</p><p class="text-xs text-ebf-muted mt-1">Orders</p></div>
+    <div class="stat-card rounded-xl p-5"><div class="flex items-center justify-between mb-3"><i class="fas fa-users text-purple-400"></i></div><p class="font-display text-3xl font-bold text-ebf-text">${S.users.length}</p><p class="text-xs text-ebf-muted mt-1">Customers</p></div>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <div class="stat-card rounded-xl p-5"><h3 class="font-display font-bold text-ebf-text mb-1">Inventory Value</h3><p class="font-display text-3xl font-bold text-ebf-accent">${formatPrice(totalValue)}</p><p class="text-xs text-ebf-muted mt-1">Based on stock quantities</p></div>
+    <div class="stat-card rounded-xl p-5"><h3 class="font-display font-bold text-ebf-text mb-1">Sold Revenue</h3><p class="font-display text-3xl font-bold text-green-500">${formatPrice(soldValue)}</p><p class="text-xs text-ebf-muted mt-1">Total from sold items</p></div>
+  </div>
+  ${inquiries.length?`
+  <div class="stat-card rounded-xl p-5">
+    <h3 class="font-display font-bold text-ebf-text mb-4">RECENT INQUIRIES</h3>
+    <div class="space-y-3">${inquiries.slice(-5).reverse().map(i=>`
+      <div class="bg-ebf-bg rounded-lg p-3 flex justify-between items-start">
+        <div><p class="text-sm text-ebf-text font-medium">${escHtml(i.customer)} - ${escHtml(i.product)}</p><p class="text-xs text-ebf-muted mt-1">${escHtml(i.message||'No message')}</p></div>
+        <div class="text-right"><p class="text-xs text-ebf-muted">${new Date(i.date).toLocaleDateString()}</p><p class="text-xs text-ebf-muted">${escHtml(i.phone)}</p></div>
+      </div>`).join('')}</div>
+  </div>`:''}`;
+}
+
+/* Owner: Products List */
+function renderOwnerProducts(){
+  return`
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+    <h2 class="font-display text-2xl font-bold text-ebf-text">ALL PRODUCTS (${S.products.length})</h2>
+    <button onclick="S.ownerTab='add-product';render()" class="btn-primary px-5 py-2.5 rounded-lg text-white text-sm font-medium"><i class="fas fa-plus mr-2"></i>Add Product</button>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="border-b border-ebf-border text-left">
+        <th class="pb-3 text-ebf-muted font-medium text-xs">Image</th>
+        <th class="pb-3 text-ebf-muted font-medium text-xs">Product</th>
+        <th class="pb-3 text-ebf-muted font-medium text-xs hidden sm:table-cell">Category</th>
+        <th class="pb-3 text-ebf-muted font-medium text-xs">Price</th>
+        <th class="pb-3 text-ebf-muted font-medium text-xs">Qty</th>
+        <th class="pb-3 text-ebf-muted font-medium text-xs">Status</th>
+        <th class="pb-3 text-ebf-muted font-medium text-xs text-right">Actions</th>
+      </tr></thead>
+      <tbody>
+        ${S.products.map(p=>`
+        <tr class="border-b border-ebf-border/50 hover:bg-ebf-card2/50 transition-colors">
+          <td class="py-3"><img src="${p.image}" class="w-12 h-12 rounded-lg object-cover" onerror="this.src='https://picsum.photos/seed/fallback/60/60'"></td>
+          <td class="py-3"><p class="font-medium text-ebf-text">${escHtml(p.name)}</p><p class="text-xs text-ebf-muted">${escHtml(p.brand)}</p></td>
+          <td class="py-3 hidden sm:table-cell"><span class="text-xs bg-ebf-bg border border-ebf-border px-2 py-1 rounded text-ebf-text2">${escHtml(p.category)}</span></td>
+          <td class="py-3 text-ebf-accent font-medium">${formatPrice(p.price)}</td>
+          <td class="py-3"><input type="number" value="${p.quantity}" min="0" onchange="updateProductQty(${p.id},this.value)" class="input-field w-16 px-2 py-1 rounded text-center text-sm"></td>
+          <td class="py-3">${p.sold?'<span class="sold-badge px-2 py-0.5 rounded-full text-[10px] font-bold text-white">SOLD</span>':'<span class="text-xs text-green-500 bg-green-900/20 px-2 py-0.5 rounded">Active</span>'}</td>
+          <td class="py-3 text-right">
+            <div class="flex gap-1 justify-end">
+              <button onclick="editProductModal(${p.id})" class="w-8 h-8 rounded bg-ebf-border text-ebf-text2 hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center" title="Edit"><i class="fas fa-edit text-xs"></i></button>
+              ${!p.sold?`<button onclick="markSold(${p.id})" class="w-8 h-8 rounded bg-ebf-border text-ebf-text2 hover:bg-yellow-600 hover:text-white transition-all flex items-center justify-center" title="Mark Sold"><i class="fas fa-check text-xs"></i></button>`:`<button onclick="unmarkSold(${p.id})" class="w-8 h-8 rounded bg-ebf-border text-ebf-text2 hover:bg-green-600 hover:text-white transition-all flex items-center justify-center" title="Restore"><i class="fas fa-undo text-xs"></i></button>`}
+              <button onclick="confirmDelete(${p.id})" class="w-8 h-8 rounded bg-ebf-border text-ebf-text2 hover:bg-red-600 hover:text-white transition-all flex items-center justify-center" title="Delete"><i class="fas fa-trash text-xs"></i></button>
+            </div>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    ${S.products.length===0?'<p class="text-center py-10 text-ebf-muted">No products yet. Add your first product!</p>':''}
+  </div>`;
+}
+function updateProductQty(id,val){
+  const p=S.products.find(x=>x.id===id);if(p){p.quantity=Math.max(0,parseInt(val)||0);save();toast('Quantity updated')}
+}
+function markSold(id){const p=S.products.find(x=>x.id===id);if(p){p.sold=true;p.soldDate=new Date().toISOString();save();toast('Marked as sold');render()}}
+function unmarkSold(id){const p=S.products.find(x=>x.id===id);if(p){p.sold=false;p.soldDate='';save();toast('Restored to active');render()}}
+function confirmDelete(id){
+  showModal(`<h3 class="font-display text-xl font-bold mb-4">Delete Product?</h3><p class="text-ebf-text2 text-sm mb-6">This action cannot be undone. The product will be permanently removed.</p>
+  <div class="flex gap-3"><button onclick="deleteProduct(${id})" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg text-sm font-medium transition-colors">Delete</button><button onclick="closeModal()" class="flex-1 btn-outline py-2.5 rounded-lg text-ebf-text2 text-sm">Cancel</button></div>`);
+}
+function deleteProduct(id){S.products=S.products.filter(x=>x.id!==id);S.cart=S.cart.filter(c=>c.id!==id);save();closeModal();toast('Product deleted','info');render()}
+
+/* Owner: Add/Edit Product */
+function renderOwnerAddProduct(){
+  S.editProduct=null;
+  return productForm(null);
+}
+function editProductModal(id){
+  const p=S.products.find(x=>x.id===id);
+  if(p){S.editProduct=p;navigate('dashboard',{ownerTab:'add-product'});}
+}
+function productForm(edit){
+  const p=edit||{name:'',brand:'',category:'Sneakers',sizes:'',colors:'',price:'',quantity:'',image:'',description:''};
+  return`
+  <h2 class="font-display text-2xl font-bold text-ebf-text mb-6">${edit?'EDIT PRODUCT':'ADD NEW PRODUCT'}</h2>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Image Upload -->
+    <div>
+      <label class="text-xs text-ebf-text2 mb-2 block">PRODUCT IMAGE</label>
+      <div id="img-upload-area" class="img-upload rounded-xl h-64 flex flex-col items-center justify-center relative overflow-hidden" onclick="document.getElementById('product-img-input').click()">
+        ${p.image?`<img src="${p.image}" id="img-preview" class="w-full h-full object-cover">`:`<div id="img-preview" class="text-center"><i class="fas fa-cloud-upload-alt text-3xl text-ebf-muted mb-2"></i><p class="text-sm text-ebf-muted">Click to upload image</p><p class="text-xs text-ebf-muted mt-1">From your device</p></div>`}
+      </div>
+      <input type="file" id="product-img-input" accept="image/*" class="hidden" onchange="handleImageUpload(this)">
+      <button onclick="document.getElementById('product-img-input').value='';document.getElementById('img-preview').innerHTML='<i class=\\'fas fa-cloud-upload-alt text-3xl text-ebf-muted mb-2\\'></i><p class=\\'text-sm text-ebf-muted\\'>Click to upload image</p><p class=\\'text-xs text-ebf-muted mt-1\\'>From your device</p>';document.getElementById('img-upload-area').querySelector('img')?.remove();window._tempImg=''" class="text-xs text-ebf-muted hover:text-red-400 mt-2 transition-colors">Remove image</button>
+    </div>
+    <!-- Form Fields -->
+    <div class="space-y-4">
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Product Name *</label><input id="pf-name" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="e.g. Air Max 90" value="${escHtml(p.name)}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Brand / Company Name *</label><input id="pf-brand" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="e.g. Nike" value="${escHtml(p.brand)}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Category *</label>
+        <select id="pf-category" class="input-field w-full px-3 py-2.5 rounded-lg text-sm">
+          ${CATEGORIES.map(c=>`<option value="${c}" ${p.category===c?'selected':''}>${c}</option>`).join('')}
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="text-xs text-ebf-text2 mb-1 block">Price (Rs.) *</label><input id="pf-price" type="number" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="15000" value="${p.price}"></div>
+        <div><label class="text-xs text-ebf-text2 mb-1 block">Quantity *</label><input id="pf-qty" type="number" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="25" value="${p.quantity}"></div>
+      </div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Sizes (comma separated)</label><input id="pf-sizes" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="7, 8, 9, 10, 11" value="${escHtml(p.sizes)}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Colors (comma separated)</label><input id="pf-colors" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="White, Black, Red" value="${escHtml(p.colors)}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Description</label><textarea id="pf-desc" class="input-field w-full px-3 py-2.5 rounded-lg text-sm h-24 resize-none" placeholder="Product description...">${escHtml(p.description)}</textarea></div>
+      <div class="flex gap-3">
+        <button onclick="saveProduct(${edit?p.id:'null'})" class="btn-primary flex-1 py-3 rounded-xl text-white font-semibold text-sm">${edit?'UPDATE PRODUCT':'ADD PRODUCT'}</button>
+        ${edit?`<button onclick="S.editProduct=null;S.ownerTab='products';render()" class="btn-outline px-6 py-3 rounded-xl text-ebf-text2 text-sm">Cancel</button>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+window._tempImg='';
+async function handleImageUpload(input){
+  if(!input.files[0])return;
+  try{
+    const compressed=await compressImage(input.files[0],500,.7);
+    window._tempImg=compressed;
+    const area=document.getElementById('img-upload-area');
+    area.innerHTML=`<img src="${compressed}" id="img-preview" class="w-full h-full object-cover">`;
+    toast('Image uploaded!');
+  }catch(e){toast('Error uploading image','error')}
+}
+function saveProduct(editId){
+  const name=document.getElementById('pf-name').value.trim(),brand=document.getElementById('pf-brand').value.trim(),
+        category=document.getElementById('pf-category').value,price=parseInt(document.getElementById('pf-price').value),
+        qty=parseInt(document.getElementById('pf-qty').value),sizes=document.getElementById('pf-sizes').value.trim(),
+        colors=document.getElementById('pf-colors').value.trim(),desc=document.getElementById('pf-desc').value.trim();
+  if(!name||!brand||!price||qty===undefined||isNaN(qty)){toast('Please fill all required fields','error');return}
+  const image=window._tempImg||document.getElementById('img-preview')?.src||'';
+  if(editId){
+    const p=S.products.find(x=>x.id===editId);
+    if(p){Object.assign(p,{name,brand,category,price,quantity:qty,sizes,colors,description:desc});if(image&&image.startsWith('data:'))p.image=image}
+    toast('Product updated!');
+  }else{
+    S.products.push({id:genId(),name,brand,category,price,quantity:qty,sizes,colors,description:desc,image:image||`https://picsum.photos/seed/ebf${Date.now()}/400/400`,sold:false,soldDate:''});
+    toast('Product added!');
+  }
+  window._tempImg='';S.editProduct=null;save();S.ownerTab='products';render();
+}
+
+/* Owner: Sold Items */
+function renderOwnerSoldItems(){
+  const sold=getSoldProducts();
+  return`
+  <h2 class="font-display text-2xl font-bold text-ebf-text mb-6">SOLD ITEMS (${sold.length})</h2>
+  ${sold.length?`
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    ${sold.map(p=>`
+    <div class="bg-ebf-card border border-ebf-border rounded-xl overflow-hidden relative">
+      <div class="sold-badge absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-bold text-white">SOLD</div>
+      <img src="${p.image}" class="w-full h-40 object-cover" onerror="this.src='https://picsum.photos/seed/fallback/200/200'">
+      <div class="p-3">
+        <p class="text-xs text-ebf-muted">${escHtml(p.brand)}</p>
+        <p class="font-display font-semibold text-sm text-ebf-text">${escHtml(p.name)}</p>
+        <p class="text-ebf-accent font-bold text-sm mt-1">${formatPrice(p.price)}</p>
+        <p class="text-[10px] text-ebf-muted mt-1">Sold: ${new Date(p.soldDate).toLocaleDateString()}</p>
+        <button onclick="unmarkSold(${p.id})" class="mt-2 w-full text-xs text-green-500 bg-green-900/20 hover:bg-green-900/40 py-1.5 rounded transition-colors"><i class="fas fa-undo mr-1"></i>Restore</button>
+      </div>
+    </div>`).join('')}
+  </div>`:'<div class="text-center py-16"><i class="fas fa-tag text-4xl text-ebf-border mb-4"></i><p class="text-ebf-muted">No sold items</p></div>'}`;
+}
+
+/* Owner: Orders */
+function renderOwnerOrders(){
+  const orders=S.orders.filter(o=>o.type==='order');
+  return`
+  <h2 class="font-display text-2xl font-bold text-ebf-text mb-6">ORDERS (${orders.length})</h2>
+  ${orders.length?`
+  <div class="space-y-4">${orders.slice().reverse().map(o=>`
+    <div class="bg-ebf-card border border-ebf-border rounded-xl p-5">
+      <div class="flex flex-col sm:flex-row justify-between gap-3 mb-3">
+        <div><p class="font-medium text-ebf-text">Order #${o.id}</p><p class="text-xs text-ebf-muted">${new Date(o.date).toLocaleString()}</p><p class="text-xs text-ebf-text2 mt-1">${escHtml(o.customer)} - ${escHtml(o.phone)}</p></div>
+        <div class="text-right">
+          <p class="font-display font-bold text-xl text-ebf-accent">${formatPrice(o.total)}</p>
+          <select onchange="updateOrderStatus(${o.id},this.value)" class="mt-1 input-field text-xs px-2 py-1 rounded">
+            <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+            <option value="confirmed" ${o.status==='confirmed'?'selected':''}>Confirmed</option>
+            <option value="shipped" ${o.status==='shipped'?'selected':''}>Shipped</option>
+            <option value="delivered" ${o.status==='delivered'?'selected':''}>Delivered</option>
+            <option value="cancelled" ${o.status==='cancelled'?'selected':''}>Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="bg-ebf-bg rounded-lg p-3"><p class="text-xs text-ebf-muted mb-1">Items:</p>${o.items.map(i=>`<p class="text-sm text-ebf-text2">${escHtml(i.name)} x${i.qty} - ${formatPrice(i.price*i.qty)}</p>`).join('')}</div>
+      <p class="text-xs text-ebf-muted mt-2"><i class="fas fa-map-marker-alt mr-1 text-ebf-accent"></i>${escHtml(o.address)}</p>
+    </div>`).join('')}</div>`:'<div class="text-center py-16"><i class="fas fa-shopping-cart text-4xl text-ebf-border mb-4"></i><p class="text-ebf-muted">No orders yet</p></div>'}`;
+}
+function updateOrderStatus(id,status){const o=S.orders.find(x=>x.id===id);if(o){o.status=status;save();toast('Order status updated')}}
+
+/* Owner: Settings */
+function renderOwnerSettings(){
+  const s=S.settings;
+  return`
+  <h2 class="font-display text-2xl font-bold text-ebf-text mb-6">SITE SETTINGS</h2>
+  <div class="space-y-6 max-w-2xl">
+    <div class="bg-ebf-card border border-ebf-border rounded-xl p-6 space-y-4">
+      <h3 class="font-display font-bold text-ebf-text">General Settings</h3>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Site Name</label><input id="st-name" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" value="${escHtml(s.siteName)}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Hero Title</label><input id="st-hero" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" value="${escHtml(s.heroTitle)}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Hero Subtitle</label><textarea id="st-sub" class="input-field w-full px-3 py-2.5 rounded-lg text-sm h-20 resize-none">${escHtml(s.heroSub)}</textarea></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Footer Description</label><textarea id="st-footer" class="input-field w-full px-3 py-2.5 rounded-lg text-sm h-16 resize-none">${escHtml(s.footerDesc)}</textarea></div>
+    </div>
+    <div class="bg-ebf-card border border-ebf-border rounded-xl p-6 space-y-4">
+      <h3 class="font-display font-bold text-ebf-text">Contact Information</h3>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Email</label><input id="st-email" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" value="${escHtml(s.contactEmail)}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Phone</label><input id="st-phone" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" value="${escHtml(s.contactPhone)}"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Address</label><input id="st-addr" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" value="${escHtml(s.contactAddress)}"></div>
+    </div>
+    <button onclick="saveSettings()" class="btn-primary px-8 py-3 rounded-xl text-white font-semibold text-sm">SAVE ALL SETTINGS</button>
+    <div class="bg-ebf-card border border-ebf-border rounded-xl p-6">
+      <h3 class="font-display font-bold text-ebf-text mb-3">DANGER ZONE</h3>
+      <p class="text-xs text-ebf-muted mb-4">Reset all data to defaults. This cannot be undone.</p>
+      <button onclick="resetAllData()" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg text-sm font-medium transition-colors">Reset All Data</button>
+    </div>
+  </div>`;
+}
+function saveSettings(){
+  S.settings.siteName=document.getElementById('st-name').value.trim()||'EBF';
+  S.settings.heroTitle=document.getElementById('st-hero').value.trim()||'STEP INTO EXCELLENCE';
+  S.settings.heroSub=document.getElementById('st-sub').value.trim();
+  S.settings.footerDesc=document.getElementById('st-footer').value.trim();
+  S.settings.contactEmail=document.getElementById('st-email').value.trim();
+  S.settings.contactPhone=document.getElementById('st-phone').value.trim();
+  S.settings.contactAddress=document.getElementById('st-addr').value.trim();
+  /* Update footer contact */
+  document.getElementById('footer-contact').innerHTML=`
+    <p><i class="fas fa-envelope mr-2 text-ebf-accent"></i>${escHtml(S.settings.contactEmail)}</p>
+    <p><i class="fas fa-phone mr-2 text-ebf-accent"></i>${escHtml(S.settings.contactPhone)}</p>
+    <p><i class="fas fa-map-marker-alt mr-2 text-ebf-accent"></i>${escHtml(S.settings.contactAddress)}</p>`;
+  document.getElementById('footer-desc').textContent=S.settings.footerDesc;
+  save();toast('Settings saved!');
+}
+function resetAllData(){
+  showModal(`<h3 class="font-display text-xl font-bold mb-4">Reset All Data?</h3><p class="text-ebf-text2 text-sm mb-6">All products, orders, users, and settings will be reset to defaults.</p>
+  <div class="flex gap-3"><button onclick="doReset()" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg text-sm font-medium">Reset</button><button onclick="closeModal()" class="flex-1 btn-outline py-2.5 rounded-lg text-ebf-text2 text-sm">Cancel</button></div>`);
+}
+function doReset(){localStorage.clear();load();save();closeModal();toast('All data reset!','info');render();updateNav()}
+
+/* Owner: Brands */
+function renderOwnerBrands(){
+  return`
+  <h2 class="font-display text-2xl font-bold text-ebf-text mb-6">MANAGE BRANDS</h2>
+  <div class="max-w-lg space-y-4">
+    <div class="flex gap-3">
+      <input id="brand-input" class="input-field flex-1 px-3 py-2.5 rounded-lg text-sm" placeholder="Add new brand name">
+      <button onclick="addBrand()" class="btn-primary px-5 py-2.5 rounded-lg text-white text-sm font-medium">Add</button>
+    </div>
+    <div class="bg-ebf-card border border-ebf-border rounded-xl divide-y divide-ebf-border">
+      ${S.settings.brands.map((b,i)=>`
+      <div class="flex items-center justify-between px-4 py-3">
+        <span class="font-display font-bold text-ebf-text">${escHtml(b)}</span>
+        <button onclick="removeBrand(${i})" class="text-ebf-muted hover:text-red-500 transition-colors"><i class="fas fa-times"></i></button>
+      </div>`).join('')}
+      ${S.settings.brands.length===0?'<p class="text-center py-6 text-ebf-muted text-sm">No brands added</p>':''}
+    </div>
+  </div>`;
+}
+function addBrand(){const input=document.getElementById('brand-input'),v=input.value.trim();if(!v){toast('Enter brand name','error');return}S.settings.brands.push(v);save();toast('Brand added');render()}
+function removeBrand(i){S.settings.brands.splice(i,1);save();toast('Brand removed','info');render()}
+
+/* Owner: Testimonials */
+function renderOwnerTestimonials(){
+  return`
+  <h2 class="font-display text-2xl font-bold text-ebf-text mb-6">MANAGE TESTIMONIALS</h2>
+  <div class="max-w-2xl space-y-6">
+    <div class="bg-ebf-card border border-ebf-border rounded-xl p-6 space-y-4">
+      <h3 class="font-display font-bold text-ebf-text">Add New Testimonial</h3>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Customer Name</label><input id="tst-name" class="input-field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="Customer name"></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Review Text</label><textarea id="tst-text" class="input-field w-full px-3 py-2.5 rounded-lg text-sm h-20 resize-none" placeholder="What they said..."></textarea></div>
+      <div><label class="text-xs text-ebf-text2 mb-1 block">Rating (1-5)</label><input id="tst-rating" type="number" min="1" max="5" class="input-field w-20 px-3 py-2.5 rounded-lg text-sm" value="5"></div>
+      <button onclick="addTestimonial()" class="btn-primary px-6 py-2.5 rounded-lg text-white text-sm font-medium">Add Testimonial</button>
+    </div>
+    <div class="space-y-3">
+      ${S.settings.testimonials.map((t,i)=>`
+      <div class="bg-ebf-card border border-ebf-border rounded-xl p-4 flex justify-between items-start gap-4">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1"><p class="font-medium text-ebf-text text-sm">${escHtml(t.name)}</p><div class="flex gap-0.5">${'<i class="fas fa-star text-yellow-500 text-[10px]"></i>'.repeat(t.rating)}</div></div>
+          <p class="text-ebf-text2 text-xs">${escHtml(t.text)}</p>
+        </div>
+        <button onclick="removeTestimonial(${i})" class="text-ebf-muted hover:text-red-500 transition-colors flex-shrink-0"><i class="fas fa-trash text-sm"></i></button>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+function addTestimonial(){
+  const n=document.getElementById('tst-name').value.trim(),t=document.getElementById('tst-text').value.trim(),r=Math.min(5,Math.max(1,parseInt(document.getElementById('tst-rating').value)||5));
+  if(!n||!t){toast('Fill name and review text','error');return}
+  S.settings.testimonials.push({name:n,text:t,rating:r});save();toast('Testimonial added');render();
+}
+function removeTestimonial(i){S.settings.testimonials.splice(i,1);save();toast('Testimonial removed','info');render()}
+
+/* ===========================
+   MAIN RENDER
+   =========================== */
+function render(){
+  const app=document.getElementById('app');
+  const footer=document.getElementById('footer');
+  switch(S.page){
+    case'home':app.innerHTML=renderHome();footer.classList.remove('hidden');break;
+    case'shop':app.innerHTML=renderShop();footer.classList.remove('hidden');break;
+    case'product':app.innerHTML=renderProduct();footer.classList.remove('hidden');break;
+    case'cart':app.innerHTML=renderCart();footer.classList.remove('hidden');break;
+    case'sold':app.innerHTML=renderSold();footer.classList.remove('hidden');break;
+    case'customer-settings':app.innerHTML=renderCustomerSettings();footer.classList.remove('hidden');break;
+    case'dashboard':app.innerHTML=renderDashboard();footer.classList.add('hidden');
+      /* If editing product, show form */
+      if(S.editProduct&&S.ownerTab==='add-product'){
+        const mainArea=document.querySelector('#app .flex-1.lg\\:ml-60');
+        if(mainArea)mainArea.innerHTML=productForm(S.editProduct);
+      }
+      break;
+    default:app.innerHTML=renderHome();footer.classList.remove('hidden');
+  }
+  /* Scroll animations */
+  setTimeout(()=>{
+    document.querySelectorAll('.fade-in').forEach(el=>{
+      const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+      obs.observe(el);
+    });
+  },50);
+}
+
+/* ===========================
+   INITIALIZATION
+   =========================== */
+function init(){
+  load();
+  /* Build footer categories */
+  document.getElementById('footer-cats').innerHTML=CATEGORIES.slice(0,5).map(c=>`<p class="cursor-pointer hover:text-ebf-accent transition-colors" onclick="navigate('shop',{catFilter:'${c}'})">${c}</p>`).join('');
+  /* Update footer with settings */
+  document.getElementById('footer-contact').innerHTML=`
+    <p><i class="fas fa-envelope mr-2 text-ebf-accent"></i>${escHtml(S.settings.contactEmail)}</p>
+    <p><i class="fas fa-phone mr-2 text-ebf-accent"></i>${escHtml(S.settings.contactPhone)}</p>
+    <p><i class="fas fa-map-marker-alt mr-2 text-ebf-accent"></i>${escHtml(S.settings.contactAddress)}</p>`;
+  document.getElementById('footer-desc').textContent=S.settings.footerDesc;
+  render();
+  updateNav();
+}
+init();
+</script>
+</body>
+</html>
